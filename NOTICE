@@ -1,0 +1,36 @@
+Tiny-voca Web SDK
+Copyright 2026 feworker and contributors (browser SDK adaptation).
+
+This project builds on tiny-voca by n4ze3m:
+https://github.com/n4ze3m/tiny-voca
+Pinned source commit: 61b258fd2f2aeaad27818fcc6f097674cd609108
+
+The model, GGUF reader, inference engine and JavaScript phonemizer are
+upstream work. The phonemizer is a JavaScript port of dizione:
+https://github.com/n4ze3m/dizione
+Vendored JavaScript files are preserved unmodified. See UPSTREAM.json.
+
+Model source: https://huggingface.co/n4ze3m/tiny-voca
+Revision: 5fe06641d0afecb3c04bc9faca2cf64d9b2b1600
+Path: gguf/tiny-voca-js.gguf
+SHA256: 8436ad1c9b57c3533c925588a1b3563f906079a89c081ac0bec9f31ad6e28653
+Code and model are licensed under Apache-2.0.
+
+Additions by this project: browser SDK lifecycle and declarations,
+cancellable bundled Worker protocol, MSE/WebCodecs Opus and Web Audio
+playback, standalone offline interface, packaging and integration tests.
+No new model was trained. This is an independent community adaptation.
+
+Dictionary notices: licenses/LICENSE.cmudict and
+licenses/LICENSE.homograph-data. Bundled UI libraries retain their own
+licenses, included under licenses/npm/ in built distributions.
+
+UI primitives are adapted from shadcn/ui conventions and registry source,
+Copyright (c) 2023 shadcn, MIT license. See licenses/LICENSE.shadcn-ui.
+Registry/license reference: shadcn-ui/ui commit
+0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4.
+
+The react-remove-scroll-bar 2.3.8 npm archive does not include its MIT
+license file. A copy from the package's upstream repository is preserved
+at licenses/npm/react-remove-scroll-bar/LICENSE, source commit
+8ca9ba5ea52de03308fe8ced94f7b159a44d28ff.

@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible SDK or playback problem
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, version, OS, and page origin
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Playback transport
+      options:
+        - MSE
+        - Web Audio
+        - Auto
+        - Not related to playback
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include short English text, steps, and expected versus actual behavior. Remove private information.
+    validations:
+      required: true

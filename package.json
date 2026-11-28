@@ -1,0 +1,42 @@
+{
+  "name": "tiny-voca-web-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "verify:upstream": "node scripts/verify-upstream.mjs",
+    "check": "npm run verify:upstream && npm run typecheck && npm run build && npm test",
+    "release:assets": "node scripts/release-assets.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "typescript": "^5.9.0",
+    "tailwindcss": "^3.4.19",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@radix-ui/react-select": "^2.2.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1",
+    "lucide-react": "^0.468.0"
+  },
+  "description": "Offline browser text-to-speech SDK with streaming MSE and Web Audio playback, powered by tiny-voca.",
+  "license": "Apache-2.0",
+  "author": "feworker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/feworker/tiny-voca-web-sdk.git"
+  },
+  "homepage": "https://github.com/feworker/tiny-voca-web-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/feworker/tiny-voca-web-sdk/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

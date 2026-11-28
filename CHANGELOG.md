@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 — 2026-11-28
+
+First public release, with thanks to n4ze3m/tiny-voca and n4ze3m/dizione.
+
+- Independent browser SDK and self-contained offline interface.
+- `speak()` directly plays text through MSE/WebCodecs Opus or Web Audio.
+- Sentence streaming, playback backpressure, cancellation, pause/resume for MSE, and replay recovery.
+- Explicit model inputs, F2/M2 voices, speed and pitch controls, typed API, and no implicit network fallback.
+- Vendored source provenance, bundled pinned GGUF, license notices, reproducible builds, and six integration tests.
+
+Known limits: English only; sentence-level first-audio latency; MSE/WebCodecs support varies by browser and origin. File-origin and all-browser compatibility are not claimed.

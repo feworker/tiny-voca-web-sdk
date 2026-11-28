@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: tiny-voca upstream
+    url: https://github.com/n4ze3m/tiny-voca
+    about: Model, training, and core inference discussions
+  - name: Private vulnerability report
+    url: https://github.com/feworker/tiny-voca-web-sdk/security/advisories/new
+    about: Report security vulnerabilities privately

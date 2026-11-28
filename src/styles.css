@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root { --background: 220 20% 97%; --foreground: 222 25% 15%; --card: 0 0% 100%; --chrome: 220 20% 99%; --muted: 220 18% 94%; --muted-foreground: 220 10% 40%; --primary: 245 66% 49%; --primary-hover: 245 66% 43%; --primary-soft: 245 70% 96%; --primary-foreground: 0 0% 100%; --border: 220 15% 86%; --ring: 245 66% 49%; --success: 155 70% 27%; --destructive: 0 65% 42%; --radius: 6px; --shadow-sm: 0 4px 16px hsl(220 25% 12% / .08); --transition: 160ms; --scrollbar-track: transparent; --scrollbar-thumb: transparent; --scrollbar-thumb-hover: transparent; --scrollbar-thumb-active: transparent; color-scheme: light; }
+  .dark { --background: 222 25% 9%; --foreground: 220 20% 94%; --card: 222 20% 15%; --chrome: 222 23% 12%; --muted: 222 16% 20%; --muted-foreground: 220 10% 69%; --primary: 245 90% 78%; --primary-hover: 245 90% 84%; --primary-soft: 245 30% 22%; --primary-foreground: 245 35% 15%; --border: 222 14% 30%; --ring: 245 90% 78%; --success: 155 55% 65%; --destructive: 0 85% 75%; --shadow-sm: 0 4px 16px hsl(0 0% 0% / .25); --scrollbar-track: transparent; --scrollbar-thumb: transparent; --scrollbar-thumb-hover: transparent; --scrollbar-thumb-active: transparent; color-scheme: dark; }
+  html, body { overscroll-behavior: none; }
+  body { @apply m-0 bg-background text-foreground antialiased; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; font-size: 13px; }
+  * { @apply border-border; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); scrollbar-width: thin; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track, *::-webkit-scrollbar-thumb, *::-webkit-scrollbar-thumb:hover, *::-webkit-scrollbar-thumb:active, *::-webkit-scrollbar-corner, *::-webkit-scrollbar-button { background: transparent; border-color: transparent; box-shadow: none; }
+  button, a, input, textarea { transition-duration: var(--transition); }
+  input[type=range] { accent-color: hsl(var(--primary)); }
+  input[type=range]:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  input[type=range] { min-height: 32px; }
+  ::selection { background: hsl(var(--primary-soft)); color: hsl(var(--foreground)); }
+}
+@media (pointer: coarse) { button, a, [role=combobox], [role=option], input[type=range] { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { @page { size: A4; margin: 16mm; } :root,.dark { --background:0 0% 100%; --foreground:0 0% 0%; --card:0 0% 100%; --chrome:0 0% 100%; --muted-foreground:220 10% 30%; --primary:245 66% 35%; --primary-soft:245 50% 95%; --border:220 10% 70%; } .print-hidden { display:none !important; } body { background: white; color: black; } main { display: block !important; } section { break-inside: avoid; } h1, h2, h3 { break-after: avoid; } }
