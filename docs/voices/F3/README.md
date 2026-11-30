@@ -3,6 +3,7 @@
 ## Status
 
 The user approved these **Qwen Base** English auditions. A separately trained F3 candidate is now in `models/tiny-voca-f3.gguf`.
+Candidate v2 improves the original six-sentence ASR benchmark to 6/6.
 Its articulation is not yet listening-approved; see `models/F3.json`. The bundled offline model remains
 F2/M2. These audio files are playback references, not an offline synthesis engine themselves,
 not a voice embedding, and not recordings of a real person.
@@ -63,7 +64,8 @@ articulation acceptance remain pending.
 `node scripts/check-f3.mjs /tmp/f3-check` generates six same-text F2/F3 WAV pairs
 using the actual JavaScript engine, not PyTorch. Recorded ASR results are in
 `articulation-check.jsonl`: F2 6/6 zero WER; F3 5/6 zero WER, with a 9.1% WER
-on a time-expression sentence. This supports the user's clarity concern; zero
+on a time-expression sentence in v1. V2 now scores 6/6 zero WER on that same
+benchmark; see `articulation-check-v2.jsonl` and `articulation-v2-plan.md`. This supports the user's clarity concern; zero
 WER on other sentences does not prove clear consonants or natural pronunciation.
 
 Completed: isolated training pilot, FP32 GGUF export with pinned dictionary,

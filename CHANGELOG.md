@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- F3 candidate v2: targeted articulation data and 700-step follow-up; original six-sentence JS ASR benchmark improves from 5/6 to 6/6. Listening acceptance remains pending.
+
 - Custom-model speaker names in TypeScript and model-aware default voice selection.
 - Unknown-voice errors list available speakers; cancellation recovery tested with custom metadata.
 - F3 Qwen reference auditions and integration guide; separate FP32 F3 candidate GGUF with provenance; articulation acceptance pending.

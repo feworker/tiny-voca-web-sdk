@@ -1,21 +1,22 @@
 {
   "name": "F3 original soft adult female",
-  "status": "candidate \u2014 articulation/listening acceptance pending",
+  "status": "candidate v2 \u2014 improved ASR articulation benchmark; listening acceptance pending",
   "speakers": [
     "F3"
   ],
   "file": "tiny-voca-f3.gguf",
-  "sha256": "84a1dbdccaca7f0ea014e6376c1ef80b837283336e7a8296832951ca32e405d7",
+  "sha256": "d735c0398f0fff177b3a15a94c017a676e5f693a132ba95c3fb62b0d007ed9a6",
   "bytes": 20675808,
   "precision": "FP32 (no new weight quantization)",
   "training": {
-    "initial_model": "n4ze3m/tiny-voca female F2",
-    "steps": 927,
-    "train_clips": 106,
-    "validation_clips": 9,
-    "test_clips": 6,
+    "initial_model": "F3 candidate v1",
+    "steps": 700,
+    "train_clips": 145,
+    "validation_clips": 15,
+    "test_clips": 14,
     "accepted_audio_minutes": 9.1,
-    "checkpoint_sha256": "429e1e26d44cad02958a7cd7f08a4772d1a207d8d3b533695af15b46f45d0875"
+    "checkpoint_sha256": "8f13af0e64e99c2d198a1e265ca0cf7de2c2b3802b72980e2ecd7f23f14b06df",
+    "total_ancestral_steps": 1627
   },
   "teacher": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit",
   "voice_design": "original synthetic voice; no real speaker recording",
@@ -27,10 +28,21 @@
     "production_ready": false,
     "same_text_asr": {
       "F2_zero_wer_sentences": 6,
-      "F3_zero_wer_sentences": 5,
-      "total_each": 6,
-      "F3_nonzero_sentence_wer": 0.090909
+      "F3_zero_wer_sentences": 6,
+      "total_each": 6
+    },
+    "v2_evaluation": {
+      "novel_wer": 0.0,
+      "test_wer": 0.0,
+      "validation_wer": 0.0256,
+      "test_duration_ratio": 0.954
     }
   },
-  "original_model_replaced": false
+  "original_model_replaced": false,
+  "previous_candidate": {
+    "sha256": "84a1dbdccaca7f0ea014e6376c1ef80b837283336e7a8296832951ca32e405d7",
+    "checkpoint_sha256": "429e1e26d44cad02958a7cd7f08a4772d1a207d8d3b533695af15b46f45d0875",
+    "git_commit": "be90db6",
+    "steps": 927
+  }
 }
