@@ -4,7 +4,7 @@
 
 The user approved these **Qwen Base** English auditions. A separately trained F3 candidate is now in `models/tiny-voca-f3.gguf`.
 Candidate v2 improves the original six-sentence ASR benchmark to 6/6.
-Its articulation is not yet listening-approved; see `models/F3.json`. The bundled offline model remains
+The user accepted its current listening quality with a clarity limitation; see `models/F3.json`. The bundled offline model remains
 F2/M2. These audio files are playback references, not an offline synthesis engine themselves,
 not a voice embedding, and not recordings of a real person.
 
@@ -92,3 +92,11 @@ npm run release:assets
 Training checkpoint SHA-256 and pilot details are recorded in `models/F3.json`.
 The Python exporter requires a development Python environment with torch/numpy;
 ordinary SDK builds and runtime do not require Python or PyTorch.
+
+## Qualified listening acceptance
+
+On 2026-11-30 the user accepted candidate v2 with the feedback “相对差点，但还能接受”
+(slightly worse, but acceptable). It may be offered as a separate optional F3
+model. This is not a claim of F2-equivalent clarity or universal production
+validation. The original F2/M2 model and default page remain unchanged. Broader
+browser listening checks and larger-data quality work remain outstanding.

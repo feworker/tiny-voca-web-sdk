@@ -1,6 +1,6 @@
 {
   "name": "F3 original soft adult female",
-  "status": "candidate v2 \u2014 improved ASR articulation benchmark; listening acceptance pending",
+  "status": "optional F3 v2 \u2014 user listening accepted with clarity limitation",
   "speakers": [
     "F3"
   ],
@@ -24,7 +24,7 @@
   "license": "Apache-2.0; dictionary notices apply",
   "quality": {
     "user_feedback": "less clear articulation than F2",
-    "listening_accepted": false,
+    "listening_accepted": true,
     "production_ready": false,
     "same_text_asr": {
       "F2_zero_wer_sentences": 6,
@@ -36,6 +36,11 @@
       "test_wer": 0.0,
       "validation_wer": 0.0256,
       "test_duration_ratio": 0.954
+    },
+    "listening_acceptance": {
+      "feedback": "\u76f8\u5bf9\u5dee\u70b9\uff0c\u4f46\u8fd8\u80fd\u63a5\u53d7",
+      "scope": "current F3 v2 audition; clarity remains below F2",
+      "date": "2026-11-30"
     }
   },
   "original_model_replaced": false,
