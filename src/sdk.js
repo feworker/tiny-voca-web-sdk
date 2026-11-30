@@ -84,12 +84,13 @@ export class TinyVocaClient {
       return { voices: [...this.voices], sampleRate: this.sampleRate, modelBytes: bytes.byteLength };
     } catch (error) { if (this.state !== "disposed" && error.code !== "CANCELLED") this._state("error"); throw error; }
   }
-  async _synthesize(text, { voice = "M2", speed = 1, pitchShift = 0, pitchRange = 1, onProgress, signal, onChunk, stream = false } = {}) {
+  async _synthesize(text, { voice, speed = 1, pitchShift = 0, pitchRange = 1, onProgress, signal, onChunk, stream = false } = {}) {
     this._assert();
     if (this.state === "synthesizing" || this.state === "loading" || this.state === "speaking") throw new TinyVocaError("SDK is busy.", "BUSY");
     if (!this.modelBytes || this.state !== "ready") throw new TinyVocaError("Load the model first.", "NOT_READY");
     if (typeof text !== "string" || !text.trim()) throw new TinyVocaError("Enter English text.", "EMPTY_TEXT");
-    if (!this.voices.includes(voice)) throw new TinyVocaError("Unknown voice.", "INVALID_VOICE");
+    voice ??= this.voices.includes("M2") ? "M2" : this.voices[0];
+    if (!this.voices.includes(voice)) throw new TinyVocaError(`Unknown voice ${JSON.stringify(voice)}. Available voices: ${this.voices.join(", ")}.`, "INVALID_VOICE");
     if (!Number.isFinite(speed) || speed < 0.25 || speed > 4 || !Number.isFinite(pitchShift) || !Number.isFinite(pitchRange) || pitchRange < 0 || pitchRange > 3) {
       throw new TinyVocaError("Invalid speed or pitch options.", "INVALID_OPTIONS");
     }

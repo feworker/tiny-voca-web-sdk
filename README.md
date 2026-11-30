@@ -74,6 +74,18 @@ Streaming is at sentence/utterance boundaries. The first sentence must finish in
 
 The optional legacy `encodeWav()` / `toWav()` helpers remain for applications that explicitly need export; direct speech and the standalone interface do not use them. See the [TypeScript declarations](src/sdk.d.ts) and [detailed guide](docs/SDK.zh-CN.md).
 
+## Custom voice models
+
+`voice` is a speaker name from `load().voices`, including names such as `F3` when
+present in a trained custom GGUF. Omit it to prefer M2, or the first model speaker
+when M2 is absent. Unknown voices produce `INVALID_VOICE`; they never fall back
+to a different voice. The bundled model is unchanged and still only has F2/M2.
+
+See [F3 reference auditions and integration status](docs/voices/F3/README.md).
+The approved F3 auditions are Qwen-generated reference audio; a separately trained FP32 F3 candidate is supplied as `tiny-voca-f3.gguf`.
+It is not listening-approved: articulation is currently less clear than F2.
+Load it explicitly; the original model and standalone page are unchanged.
+
 ## Compatibility
 
 - Base SDK: modern ES2022 browser, Web Worker, Blob Worker, and DecompressionStream.
