@@ -137,3 +137,49 @@ test('stop aborts streaming and playback; replay recovers the worker', async () 
     client.dispose(); await assert.rejects(client.speak('Hello!'),{code:'DISPOSED'});
   } finally {client.dispose();}
 });
+
+test("custom speaker metadata is accepted, defaulted and validated without network", async () => {
+  // Metadata-only fixture: rename both voices to exercise the SDK contract.
+  // These are still upstream weights, NOT trained F3 audio or a distributable model.
+  const fixture = Buffer.from(bytes);
+  for (const [oldName, newName] of [['"F2"', '"X1"'], ['"M2"', '"F3"']]) {
+    let offset = fixture.indexOf(Buffer.from(oldName));
+    assert.ok(offset >= 0, `missing ${oldName} in fixture`);
+    while (offset >= 0) {
+      fixture.write(newName, offset, 'utf8');
+      offset = fixture.indexOf(Buffer.from(oldName), offset + oldName.length);
+    }
+  }
+  const client = new sdk.TinyVocaClient();
+  try {
+    const info = await client.load(fixture);
+    assert.deepEqual(info.voices, ['X1', 'F3']);
+    const explicit = await client.synthesize('Hello!', { voice: 'F3' });
+    assert.ok(explicit.audio.length > 0);
+    const fallback = await client.synthesize('Hello!');
+    const first = await client.synthesize('Hello!', { voice: 'X1' });
+    assert.deepEqual(fallback.audio, first.audio);
+    await assert.rejects(client.synthesize('Hello!', { voice: 'M2' }), {
+      code: 'INVALID_VOICE', message: 'Unknown voice "M2". Available voices: X1, F3.',
+    });
+    client.cancel();
+    const recovered = await client.synthesize('Hello!', { voice: 'F3' });
+    assert.ok(recovered.audio.length > 0);
+  } finally { client.dispose(); }
+});
+
+test('separate trained F3 model synthesizes and reloads without replacing original model', async () => {
+  const f3 = await readFile(new URL('../models/tiny-voca-f3.gguf',import.meta.url));
+  const client = new sdk.TinyVocaClient();
+  try {
+    assert.deepEqual((await client.load(f3)).voices,['F3']);
+    const first = await client.synthesize('Would you like regular milk or oat milk?');
+    assert.ok(first.audio.length>0 && first.audio.every(Number.isFinite));
+    client.cancel();
+    const recovered = await client.synthesize('Hello.',{voice:'F3'});
+    assert.ok(recovered.audio.length>0);
+    assert.deepEqual((await client.load(bytes)).voices,['F2','M2']);
+    await assert.rejects(client.synthesize('Hello.',{voice:'F3'}),{code:'INVALID_VOICE'});
+    assert.ok((await client.synthesize('Hello.',{voice:'F2'})).audio.length>0);
+  } finally { client.dispose(); }
+});

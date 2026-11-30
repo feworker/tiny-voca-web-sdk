@@ -5,7 +5,8 @@ export interface SynthesisResult {
   audio: Float32Array; sampleRate: number; duration: number; elapsedMs: number; sentenceCount: number; toWav(): Blob;
 }
 export interface SynthesisOptions {
-  voice?: "F2" | "M2"; speed?: number; pitchShift?: number; pitchRange?: number;
+  /* Speaker name from load().voices; custom models may include F3. */
+  voice?: string; speed?: number; pitchShift?: number; pitchRange?: number;
   signal?: AbortSignal; onProgress?: (value: { completed: number; total: number }) => void;
 }
 export interface PlaybackEvent { state: "buffering" | "playing" | "paused" | "ended" | "stopped"; transport: "mse" | "web-audio"; }

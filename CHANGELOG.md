@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Custom-model speaker names in TypeScript and model-aware default voice selection.
+- Unknown-voice errors list available speakers; cancellation recovery tested with custom metadata.
+- F3 Qwen reference auditions and integration guide; separate FP32 F3 candidate GGUF with provenance; articulation acceptance pending.
+
 ## 0.1.0 — 2026-11-28
 
 First public release, with thanks to n4ze3m/tiny-voca and n4ze3m/dizione.

@@ -1,0 +1,36 @@
+{
+  "name": "F3 original soft adult female",
+  "status": "candidate \u2014 articulation/listening acceptance pending",
+  "speakers": [
+    "F3"
+  ],
+  "file": "tiny-voca-f3.gguf",
+  "sha256": "84a1dbdccaca7f0ea014e6376c1ef80b837283336e7a8296832951ca32e405d7",
+  "bytes": 20675808,
+  "precision": "FP32 (no new weight quantization)",
+  "training": {
+    "initial_model": "n4ze3m/tiny-voca female F2",
+    "steps": 927,
+    "train_clips": 106,
+    "validation_clips": 9,
+    "test_clips": 6,
+    "accepted_audio_minutes": 9.1,
+    "checkpoint_sha256": "429e1e26d44cad02958a7cd7f08a4772d1a207d8d3b533695af15b46f45d0875"
+  },
+  "teacher": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit",
+  "voice_design": "original synthetic voice; no real speaker recording",
+  "dictionary_source": "unchanged pinned SDK GGUF phonemizer",
+  "license": "Apache-2.0; dictionary notices apply",
+  "quality": {
+    "user_feedback": "less clear articulation than F2",
+    "listening_accepted": false,
+    "production_ready": false,
+    "same_text_asr": {
+      "F2_zero_wer_sentences": 6,
+      "F3_zero_wer_sentences": 5,
+      "total_each": 6,
+      "F3_nonzero_sentence_wer": 0.090909
+    }
+  },
+  "original_model_replaced": false
+}
